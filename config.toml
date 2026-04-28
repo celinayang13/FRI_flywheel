@@ -1,0 +1,49 @@
+[pins]
+rpwm = 12
+lpwm = 13
+r_en = 23
+l_en = 24
+encoder_a = 5
+encoder_b = 4
+
+[control]
+# Required before closed-loop spin will run. This is the effective counts per
+# wheel revolution under x4 quadrature decoding.
+encoder_counts_per_wheel_rev = 29
+kp = 0.0012
+ki = 0.0008
+kd = 0.0
+pwm_hz = 6000
+control_hz = 100
+max_duty = 0.2
+max_target_rpm = 300.0
+setpoint_slew_rpm_per_s = 150.0
+
+[hardware]
+invert_motor = true
+invert_encoder = false
+
+[imu]
+bus = 1
+address = 0x4a
+# IMU is mounted 45 degrees about the testbed y-axis. The code rotates the
+# measured gyro vector back into the testbed frame before computing platform RPM.
+mount_y_degrees = 45.0
+
+[paths]
+log_dir = "logs"
+
+[safety]
+brake_hold_seconds = 0.25
+
+[monitor]
+print_interval_s = 0.25
+
+[stabilize]
+# Platform-rate disturbance rejection gains. This loop uses IMU platform RPM
+# directly and drives motor duty to push the platform back toward 0 RPM.
+kp = 0.0075
+ki = 0.002
+kd = 0.0001
+control_hz = 60
+max_duty = 1.0

@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reaction-wheel"
+version = "0.1.0"
+description = "Bench control app for a Raspberry Pi 5 reaction wheel rig."
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+  "adafruit-blinka>=8.52.0",
+  "adafruit-circuitpython-bno08x>=1.2.24",
+  "matplotlib>=3.9",
+]
+
+[project.scripts]
+reaction-wheel = "reaction_wheel.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
